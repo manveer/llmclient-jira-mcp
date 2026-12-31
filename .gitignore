@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.answer
+*.jsonl
+page-*.json
+catalog.json
+.env*

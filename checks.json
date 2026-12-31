@@ -1,0 +1,69 @@
+{
+  "runs": [
+    {
+      "mode": "read",
+      "prompt": "Summarize the open tickets in KAN labeled llmclienttest. Give the key and what needs attention for each.",
+      "model": "claude-sonnet-5-6",
+      "jira_tools": [
+        "mcp__jira__listOpenTickets"
+      ],
+      "calls": [
+        "mcp__jira__listOpenTickets"
+      ],
+      "permission_denials": 0,
+      "destination_comments_before": 0,
+      "destination_comments_after": 0,
+      "audit": {
+        "action": "mcp_tool_invoked",
+        "source_read": "searchJiraIssuesUsingJql",
+        "separate_verification": "listJiraIssueComments",
+        "comment_writes": 0
+      }
+    },
+    {
+      "mode": "comment",
+      "prompt": "Summarize the open tickets in KAN labeled llmclienttest. Give the key and what needs attention for each.",
+      "model": "claude-sonnet-5-6",
+      "jira_tools": [
+        "mcp__jira__addJiraComment",
+        "mcp__jira__listOpenTickets"
+      ],
+      "calls": [
+        "mcp__jira__listOpenTickets"
+      ],
+      "permission_denials": 0,
+      "destination_comments_before": 0,
+      "destination_comments_after": 0,
+      "audit": {
+        "action": "mcp_tool_invoked",
+        "source_read": "searchJiraIssuesUsingJql",
+        "separate_verification": "listJiraIssueComments",
+        "comment_writes": 0
+      }
+    }
+  ],
+  "catalog": {
+    "measured": "Codex Atlassian connector, host-exposed catalog. Compact JSON per tool with name, product description without shared client boilerplate, and TypeScript declaration including parameter comments. No data, credentials, calls, or results.",
+    "all": {
+      "definitions": 27,
+      "bytes": 68428,
+      "o200k_base": 16394,
+      "sha256": "f9f191d147e8fbabaf7d26af7716cd049f9f10c186f5231afff84eef5e91ac32"
+    },
+    "jira_names_only": {
+      "definitions": 7,
+      "bytes": 25923,
+      "o200k_base": 6241,
+      "sha256": "968c68ceb3912c95e148236e20139966205a09935883a8df00940cf727cf9482"
+    },
+    "jira_tools": [
+      "atlassian_addoreditjiraissuecomment",
+      "atlassian_createjiraissue",
+      "atlassian_editjiraissue",
+      "atlassian_getjiraissue",
+      "atlassian_listjiraissuecomments",
+      "atlassian_searchjiraissuesusingjql",
+      "atlassian_transitionjiraissue"
+    ]
+  }
+}
